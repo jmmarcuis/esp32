@@ -1,13 +1,15 @@
 
 import { Device, columns } from "./columns"
 import { DataTable } from "./data-table"
+import { Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 async function getData(): Promise<Device[]> {
   return [
     {
       id: "ESP32-001",
       status: "online",
-      location: "Building A - Floor 1",
+      location: "IT Park",
       voltage: 220.5,
       temperature: 28.3,
       vibrations: 1.2,
@@ -17,7 +19,7 @@ async function getData(): Promise<Device[]> {
     {
       id: "ESP32-002",
       status: "online",
-      location: "Building A - Floor 2",
+      location: "SM City Cebu",
       voltage: 218.7,
       temperature: 31.5,
       vibrations: 2.1,
@@ -27,7 +29,7 @@ async function getData(): Promise<Device[]> {
     {
       id: "ESP32-003",
       status: "warning",
-      location: "Building B - Floor 1",
+      location: "Ayala Center Cebu",
       voltage: 215.2,
       temperature: 35.8,
       vibrations: 3.5,
@@ -37,7 +39,7 @@ async function getData(): Promise<Device[]> {
     {
       id: "ESP32-004",
       status: "offline",
-      location: "Building B - Floor 2",
+      location: "Fuente Osmeña Circle",
       voltage: 0,
       temperature: 0,
       vibrations: 0,
@@ -47,7 +49,7 @@ async function getData(): Promise<Device[]> {
     {
       id: "ESP32-005",
       status: "online",
-      location: "Building C - Floor 1",
+      location: "Cebu South Bus Terminal",
       voltage: 221.3,
       temperature: 29.7,
       vibrations: 1.5,
@@ -57,7 +59,7 @@ async function getData(): Promise<Device[]> {
     {
       id: "ESP32-006",
       status: "online",
-      location: "Building C - Floor 2",
+      location: "Colon Street",
       voltage: 219.8,
       temperature: 27.2,
       vibrations: 1.8,
@@ -67,7 +69,7 @@ async function getData(): Promise<Device[]> {
     {
       id: "ESP32-007",
       status: "warning",
-      location: "Building D - Floor 1",
+      location: "Cebu Provincial Capitol",
       voltage: 216.5,
       temperature: 33.2,
       vibrations: 2.9,
@@ -82,12 +84,13 @@ export default async function DevicesPage() {
 
   return (
     <div className="px-6 py-10">
-      <div className="flex justify-between items-center mb-4">
-        <h1 className="text-3xl font-bold tracking-tight">ESP32 Devices</h1>
-        <p className="text-muted-foreground">
-          Monitor and manage your ESP32 device fleet.
-        </p>
-      </div>
+        <div className="flex justify-between items-center mb-4">
+          <h1 className="text-xl">ESP32 Devices</h1>
+          <Button >
+            <Plus className="h-4 w-4" />
+            Add Device
+          </Button>
+        </div>
 
       <DataTable columns={columns} data={data} />
     </div>

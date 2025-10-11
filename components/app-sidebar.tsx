@@ -1,20 +1,6 @@
 "use client"
-import * as React from "react"
-import {
-  Activity,
-  Archive,
-  Bell,
-  Command,
-  Github,
-  LayoutDashboard,
-  Microchip,
-  Settings,
-  Database,
-  TrendingUp,
-  Wifi,
-} from "lucide-react"
+import { Activity, LayoutDashboard, Microchip, Github, Archive, Settings } from "lucide-react"
 import { NavMain } from "@/components/nav-main"
-import { NavProjects } from "@/components/nav-projects"
 import { NavSecondary } from "@/components/nav-secondary"
 import { NavUser } from "@/components/nav-user"
 import {
@@ -26,129 +12,44 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-
-const data = {
-  user: {
-    name: "Admin User",
-    email: "admin@esp32dashboard.local",
-    avatar: "/avatars/default.jpg",
-  },
-  navMain: [
-    {
-      title: "Dashboard",
-      url: "/dashboard",
-      icon: LayoutDashboard,
-      isActive: true,
-      items: [
-        {
-          title: "Overview",
-          url: "/dashboard",
-        },
-        {
-          title: "Real-time Monitor",
-          url: "/dashboard/realtime",
-        },
-        {
-          title: "Analytics",
-          url: "/dashboard/analytics",
-        },
-      ],
-    },
-    {
-      title: "Devices",
-      url: "/devices",
-      icon: Microchip,
-      items: [
-        {
-          title: "All Devices",
-          url: "/devices",
-        },
-        {
-          title: "Device Status",
-          url: "/devices/status",
-        },
-        {
-          title: "Add Device",
-          url: "/devices/add",
-        },
-      ],
-    },
-    {
-      title: "Data Logs",
-      url: "/logs",
-      icon: Database,
-      items: [
-        {
-          title: "Historical Data",
-          url: "/logs/history",
-        },
-        {
-          title: "Export Data",
-          url: "/logs/export",
-        },
-        {
-          title: "Data Retention",
-          url: "/logs/retention",
-        },
-      ],
-    },
-    {
-      title: "Settings",
-      url: "/settings",
-      icon: Settings,
-      items: [
-        {
-          title: "General",
-          url: "/settings/general",
-        },
-        {
-          title: "Notifications",
-          url: "/settings/notifications",
-        },
-        {
-          title: "API Configuration",
-          url: "/settings/api",
-        },
-      ],
-    },
-  ],
-  navSecondary: [
-    {
-      title: "GitHub",
-      url: "https://github.com/jmmarcuis",
-      icon: Github,
-    },
-    {
-      title: "Documentation",
-      url: "/docs",
-      icon: Archive,
-    },
-  ],
-  projects: [
-    {
-      name: "ESP32 - Location A",
-      url: "/devices/location-a",
-      icon: Wifi,
-    },
-    {
-      name: "ESP32 - Location B",
-      url: "/devices/location-b",
-      icon: Wifi,
-    },
-    {
-      name: "ESP32 - Location C",
-      url: "/devices/location-c",
-      icon: Wifi,
-    },
-  ],
-}
+import { useUser } from "@/contexts/user-context"
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-  return (
-    <Sidebar
+  const { user } = useUser()
 
-      {...props}
-    >
+  const data = {
+    user,
+    navMain: [
+      {
+        title: "Dashboard",
+        url: "/dashboard",
+        icon: LayoutDashboard,
+        isActive: true,
+        items: [
+          { title: "Overview", url: "/dashboard" },
+          { title: "Analytics", url: "/dashboard/analytics" },
+        ],
+      },
+      {
+        title: "Devices",
+        url: "/dashboard/devices",
+        icon: Microchip,
+        isActive: true,
+        items: [
+          { title: "All Devices", url: "/dashboard/devices" },
+          { title: "Add Device", url: "/dashboard/devices/add" },
+        ],
+      },
+    ],
+    navSecondary: [
+      { title: "GitHub", url: "https://github.com/jmmarcuis", icon: Github },
+      { title: "Documentation", url: "/dashboard/documentation", icon: Archive },
+      { title: "Settings", url: "/dashboard/settings", icon: Settings },
+    ],
+  }
+
+  return (
+    <Sidebar {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
@@ -168,7 +69,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />
-        <NavProjects projects={data.projects} />
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
