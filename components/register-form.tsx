@@ -60,11 +60,14 @@ export function RegisterForm({ className, ...props }: React.ComponentProps<"div"
 
       if (error) throw error
       setServerMessage("✅ Check your email to confirm your account!")
-    } catch (err: any) {
-      setServerError(err.message || "Something went wrong during registration.")
-    } finally {
-      setLoading(false)
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setServerError(err.message || "Something went wrong during registration.")
+      } else {
+        setServerError("Something went wrong during registration.")
+      }
     }
+
   }
 
   return (
