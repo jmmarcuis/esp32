@@ -30,7 +30,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { ModeToggle } from "./mode-toggle"
-import { createClient } from "@/lib/supabase/client"
+import { createClient } from '@/utils/supabase/component'
 
 export function NavUser({
   user,

@@ -16,7 +16,7 @@ import {
   FieldSeparator,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { createClient } from "@/lib/supabase/client"
+import { createClient } from '@/utils/supabase/component'
 
 // ✅ Zod schema
 const loginSchema = z.object({

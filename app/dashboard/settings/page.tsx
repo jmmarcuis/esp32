@@ -1,7 +1,7 @@
 "use client"
 import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
-import { createClient } from "@/lib/supabase/client"
+import { createClient } from '@/utils/supabase/component'
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"

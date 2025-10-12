@@ -1,6 +1,6 @@
 "use client"
 import { createContext, useContext, useEffect, useState, ReactNode } from "react"
-import { createClient } from "@/lib/supabase/client"
+import { createClient } from '@/utils/supabase/component'
 
 interface UserContextType {
   user: {
