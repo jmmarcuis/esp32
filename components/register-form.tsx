@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { createClient } from '@/utils/supabase/component'
+import { createClient } from "@/lib/supabase/client"
 
 // ✅ Zod schema
 const registerSchema = z.object({

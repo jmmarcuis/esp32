@@ -16,8 +16,7 @@ import {
   FieldSeparator,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { createClient } from '@/utils/supabase/component'
-
+import { createClient } from "@/lib/supabase/client"
 // ✅ Zod schema
 const loginSchema = z.object({
   email: z.string().email({ message: "Enter a valid email address" }),
